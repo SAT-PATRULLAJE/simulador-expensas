@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163c43">
+<meta name="description" content="Simulador orientativo del impacto de los proyectos sobre las expensas del barrio Portillo de Terrada.">
+<title>Simulador de expensas | Nexus Procesos</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nexus Procesos">
+<meta property="og:title" content="Simulador de expensas | Nexus Procesos">
+<meta property="og:description" content="Portillo de Terrada. Elegí los proyectos y calculá el impacto estimado en tus expensas. Simulación independiente.">
+<meta property="og:url" content="https://sat-patrullaje.github.io/simulador-expensas/">
+<meta property="og:image" content="https://sat-patrullaje.github.io/simulador-expensas/portada.png">
+<meta property="og:image:secure_url" content="https://sat-patrullaje.github.io/simulador-expensas/portada.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulador de expensas de Portillo de Terrada, Nexus Procesos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulador de expensas | Nexus Procesos">
+<meta name="twitter:description" content="Elegí los proyectos y calculá el impacto en tus expensas.">
+<meta name="twitter:image" content="https://sat-patrullaje.github.io/simulador-expensas/portada.png">
+<link rel="canonical" href="https://sat-patrullaje.github.io/simulador-expensas/">
+
+<style>
+:root{--bg:#f2f5f4;--paper:#fff;--ink:#172d32;--muted:#587076;--line:#dce5e3;--teal:#163c43;--accent:#14766b;--light:#e5f2ed;--warn:#87510b;--soft:#fff5df;--shadow:0 8px 28px #17383b0a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--teal);color:white;padding:32px 20px 28px}
+.header-inner,main{max-width:1100px;margin:auto}
+header p{color:#d0e2df;margin:7px 0 0;font-size:15px}
+.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#a8d1c5}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.13;margin:8px 0 0;letter-spacing:-.045em}
+main{padding:24px 18px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+h2{font-size:20px;line-height:1.2;margin:0 0 14px;letter-spacing:-.025em}
+h3{font-size:15px;margin:20px 0 7px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:5px}
+input[type=number],select{width:100%;min-width:0;font:inherit;color:var(--ink);padding:10px 12px;border:1px solid #b9ccca;border-radius:9px;background:#fff;min-height:45px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #82c5b3;outline-offset:2px}
+small,.note{font-size:12px;color:var(--muted);line-height:1.5}
+.divider{border:0;border-top:1px solid var(--line);margin:23px 0}
+.project{padding:14px 0;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0;padding-bottom:0}
+.project-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.project-head label{color:var(--ink);font-size:15px;margin:0}
+.project-price{font-size:13px;font-weight:700;color:var(--accent);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.project small{display:block;margin-top:5px}
+.extras{display:grid;gap:8px}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:10px;margin:0;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.check .cost{margin-left:auto;font-size:12px;color:var(--muted);font-weight:650;text-align:right}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button{font:inherit;font-size:13px;font-weight:650;border:1px solid #b7cdca;background:white;border-radius:9px;color:var(--teal);padding:9px 13px;cursor:pointer;min-height:42px}
+button:hover{background:var(--light)}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#105e56}
+.result{position:sticky;top:16px}
+.result-main{background:var(--teal);color:white;padding:21px;border-radius:12px;margin-bottom:17px}
+.result-main .label{color:#c5dfd6;font-size:13px;font-weight:600}
+#monthly{font-size:clamp(32px,5vw,45px);font-weight:780;letter-spacing:-.055em;line-height:1.2;margin:5px 0}
+#increase{font-size:14px;color:#d3eee0;font-weight:650}
+.money{font-variant-numeric:tabular-nums}
+.breakdown{display:grid;gap:10px;font-size:14px}
+.line{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.line span:first-child{color:var(--muted)}
+.line strong{text-align:right}
+.bar{display:flex;overflow:hidden;height:11px;background:#e2e9e8;border-radius:15px;margin:14px 0 9px}
+.bar span{transition:width .18s}
+.bar-base{background:#597a83}.bar-works{background:#1d9d88}.bar-rec{background:#d7a64e}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.summary{padding:13px 0;border-top:1px solid var(--line);margin-top:16px}
+.summary .line{margin:7px 0;font-size:14px}
+.notice{padding:10px 12px;background:var(--soft);color:var(--warn);border:1px solid #efdbb4;border-radius:9px;margin-top:12px;font-size:12px}
+.foot{margin:18px 0 0;padding:0 2px;font-size:12px;color:var(--muted)}
+details{margin-top:14px;font-size:12px;color:var(--muted)}
+summary{font-weight:650;cursor:pointer}
+details ul{padding-left:18px}
+#copyStatus{font-size:12px;color:var(--accent);min-height:18px;margin-top:6px}
+#selectedList{padding-left:18px;font-size:13px;color:var(--muted);margin:7px 0}
+@media(max-width:760px){header{padding:23px 16px 20px}main{padding:14px 12px 30px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:16px}.result{position:static}.project-price{font-size:12px}.settings{gap:10px}.mobile-result{display:flex!important}.result-main{padding:17px}}
+.mobile-result{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--teal);color:white;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 -3px 16px #0002;align-items:center;gap:12px;justify-content:space-between}.mobile-result a{color:white;text-decoration:none;font-size:12px;border:1px solid #82a29e;border-radius:7px;padding:7px 10px;white-space:nowrap}.mobile-result strong{display:block;font-size:18px;line-height:1.2}.mobile-result span{font-size:11px;color:#d0e2df}
+.scope{border:1px solid #cbded6;background:#edf6f2;border-radius:10px;padding:13px;margin:14px 0;color:#234f47;font-size:13px}.scope p{margin:6px 0 0;line-height:1.5}
+.brand-footer{margin:26px 0 0;border-top:1px solid var(--line);padding:24px 8px 12px;text-align:center;color:var(--muted)}.brand-name{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--teal)}.brand-tag{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.045em}.brand-footer p{font-size:14px;margin:7px 0}.author{font-size:12px;margin-top:12px}
+@media(max-width:760px){body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}#resultado{scroll-margin-top:12px}.actions button{flex:1 1 auto}.check{min-height:48px}.scope{font-size:13px}.project-head{flex-wrap:wrap}.project-price{margin-left:auto}.line strong{overflow-wrap:anywhere}.result .primary{width:100%}}@media(max-width:350px){.settings{grid-template-columns:1fr}#monthly{font-size:30px}}
+
+.suggestions{border:1px solid #cbded6;background:#fff;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:var(--shadow)}
+.suggestions-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--teal);color:#fff;border-color:var(--teal);font-size:15px;padding:14px 16px;min-height:50px}
+.suggestions-toggle:hover{background:#23545b}
+.suggestions-toggle .arrow{font-size:20px;line-height:1;transition:transform .15s}
+.suggestions-toggle[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.suggestions-content{padding:14px 2px 0}
+.suggestions-content h2{margin:4px 0 8px}
+.suggestions-body{padding:0 3px;color:var(--ink);font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.suggestions-body h3{font-size:14px;margin:23px 0 8px;color:var(--teal);letter-spacing:.02em}
+.suggestions-body p{margin:8px 0;white-space:pre-line}
+.suggestions-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#messageStatus{font-size:12px;color:var(--accent);min-height:18px}
+@media(max-width:760px){.suggestions{padding:12px;margin-bottom:12px}.suggestions-toggle{font-size:14px;padding:12px}.suggestions-content .actions button,.suggestions-actions button{flex:1 1 100%}.suggestions-body{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="eyebrow">Portillo de Terrada</div><h1>Simulador de expensas</h1><p>Seleccioná las obras y calculá cuánto podrían aumentar las expensas mensuales.</p></div></header>
+<main>
+<section class="suggestions" aria-label="Comunicado a los vecinos">
+<button id="suggestionsToggle" class="suggestions-toggle" type="button" aria-expanded="false" aria-controls="suggestionsContent"><span>Sugerencias sobre el presupuesto de seguridad</span><span class="arrow" aria-hidden="true">⌄</span></button>
+<div id="suggestionsContent" class="suggestions-content" hidden>
+<h2>Comunicado a los vecinos</h2>
+<p class="note">Observaciones independientes sobre videovigilancia, costos, privacidad y control de velocidad.</p>
+<div class="suggestions-actions">
+<button id="copyMessage" type="button" class="primary">Copiar comunicado para WhatsApp</button>
+<button id="downloadMessage" type="button">Descargar comunicado (.txt)</button>
+</div>
+<div id="messageStatus" role="status"></div>
+<div id="suggestionsBody" class="suggestions-body"></div>
+<div class="suggestions-actions"><button id="closeMessage" type="button">Cerrar comunicado</button></div>
+</div>
+</section>
+<div class="layout">
+<section class="panel" aria-label="Configuración">
+<h2>Datos de referencia</h2>
+<div class="settings">
+<div><label for="base">Expensa actual ($/mes)</label><input id="base" type="number" min="0" step="1000" value="250000" inputmode="numeric"></div>
+<div><label for="months">Meses para pagar las obras</label><select id="months"><option value="1">Pago único</option><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option></select></div>
+<div><label for="exchange">Dólar de referencia ($)</label><input id="exchange" type="number" min="1" step="10" value="1640" inputmode="numeric"></div>
+<div><label for="lots">Cantidad de lotes</label><input id="lots" type="number" min="1" step="1" value="187" inputmode="numeric"></div>
+</div>
+<p class="note">Supuestos editables. Se calcula un promedio por lote en cuotas iguales sin interés.</p>
+<hr class="divider">
+<h2>Proyectos a incluir</h2>
+<div class="scope"><strong>Alcance de esta simulación independiente</strong><p>Por criterio del autor, se excluyen los proyectos de vigilancia en calles internas —incluidas las propuestas integrales que las incorporan— por su potencial afectación a la privacidad de los residentes. También se excluyen los radares de fotomultas en alquiler (Doppler y URTEC) y los nuevos abonos asociados a los proyectos descartados, por considerar que incorporan gastos recurrentes cuya necesidad no ha sido demostrada. Se mantienen los reductores físicos como alternativa preventiva.</p><p>No implica que estos proyectos hayan sido rechazados por el consorcio.</p></div>
+<div class="actions"><button id="full" type="button">Seleccionar todas las obras incluidas</button><button id="reset" type="button">Quitar proyectos</button></div>
+<div id="projects"></div>
+<h3>Mobiliario, iluminación y reductores</h3>
+<div id="extras" class="extras"></div>
+</section>
+<aside class="panel result" id="resultado">
+<h2>Resultado estimado</h2>
+<div class="result-main" aria-live="polite">
+<div class="label">Expensa mensual durante las obras</div>
+<div id="monthly" class="money">$250.000</div>
+<div id="increase">Sin aumento</div>
+</div>
+<div class="breakdown">
+<div class="line"><span>Expensa ordinaria</span><strong id="baseOut"></strong></div>
+<div class="line"><span>Cuota extraordinaria</span><strong id="extraOut"></strong></div>
+
+</div>
+<div class="bar" aria-hidden="true"><span id="barBase" class="bar-base"></span><span id="barWorks" class="bar-works"></span></div>
+<div class="legend"><span><i class="dot" style="background:#597a83"></i>Ordinaria</span><span><i class="dot" style="background:#1d9d88"></i>Obras</span></div>
+<div class="summary">
+<div class="line"><span>Inversión total del barrio</span><strong id="totalOut"></strong></div>
+<div class="line"><span>Inversión promedio por lote</span><strong id="lotOut"></strong></div>
+
+<div class="line"><span>Expensa después de pagar las obras*</span><strong id="afterOut"></strong></div>
+</div>
+<div id="warnings"></div>
+<details><summary>Ver proyectos seleccionados</summary><ul id="selectedList"></ul></details>
+<div class="actions"><button id="copy" class="primary" type="button">Copiar resumen para WhatsApp</button></div>
+<div id="copyStatus" role="status"></div>
+<p class="note">*Sin cambios de la expensa ordinaria ni nuevos costos operativos o de mantenimiento.</p>
+</aside>
+</div>
+<div class="foot">
+<strong>Metodología y alcance.</strong> Simulación orientativa, no oficial, con valores de los presupuestos comparativos de diciembre de 2026. IVA incluido donde se informó o calculó (21%). No representa una financiación ofrecida por los proveedores ni contempla intereses, inflación, actualizaciones contractuales, obras civiles omitidas ni gastos no presupuestados. El reparto real se determina por el criterio aplicable del consorcio; el art. 25 del Reglamento Interno establece la superficie de los lotes. No se recolectan datos de los usuarios.
+<details><summary>Fuentes y aclaraciones</summary><ul><li>Comparativas Seguridad CCTV, Plaza y cancha, Riego y Control de velocidad vehicular; presupuestos Power Security y SELEM.</li><li>CCTV: se incluyen únicamente perímetro y pórtico de Power Security (compra directa), según el presupuesto original con IVA del 21%. La cotización es editable y no se consulta en tiempo real.</li><li>Se elige una alternativa por rubro para evitar duplicaciones. Gon Grass es una cotización parcial; De los Ríos no incluye el jardín de Vendrell. Los reductores son una estimación de tres ubicaciones, una de cada tipo.</li><li>Reductores RD400: precio verificado de $126.300 por metro lineal con IVA, instalación incluida y sin punteras. La cotización original fue emitida para Terrazas Park; los anchos son estimados y se requiere una cotización específica para el barrio. Los tres tramos suman 52 metros.</li></ul></details>
+</div>
+<footer class="brand-footer">
+<div class="brand-name">Nexus Procesos</div>
+<div class="brand-tag">Seguridad privada e investigaciones</div>
+<p>Prevención, análisis e inteligencia al servicio de la seguridad.</p>
+<div class="author">Sebastián González · Lic. en Criminalística y en Seguridad</div>
+</footer>
+</main>
+<div class="mobile-result"><div><span>Expensa estimada / mes</span><strong id="mobileMonthly">$250.000</strong></div><a href="#resultado">Ver detalle</a></div>
+<script>
+"use strict";
+const comunicado="Buen día, estimados vecinos. Soy Sebastián González, propietario de la unidad E1.\n\nQuisiera compartir con ustedes algunas observaciones sobre los proyectos de videovigilancia presentados, desde mi humilde experiencia profesional en materia de seguridad, criminalística, análisis delictivo y tecnología.\n\nMi intención es simplemente aportar una perspectiva técnica que pueda contribuir al intercambio de opiniones y a la toma de decisiones en beneficio de todos.\n\n*DEBEMOS CONSIDERAR LOS SIGUIENTES PUNTOS:*\n\n*1. NECESIDAD Y FUNDAMENTACIÓN TÉCNICA*\n\nActualmente contamos, según el relevamiento presentado, con 64 equipos de videovigilancia perimetral, 10 grabadores, fibra óptica, infraestructura de comunicaciones y un cerco eléctrico recientemente renovado. Además, se han instalado nuevas barreras vehiculares, reforzado el personal de vigilancia y actualizado los protocolos de seguridad.\n\nSin embargo, ninguna de las propuestas presentadas acompaña un estudio integral de seguridad que contemple un diagnóstico situacional, análisis delictivo, evaluación de vulnerabilidades y matriz de riesgos.\n\nConsidero necesario determinar primero qué problemática necesitamos resolver y posteriormente seleccionar la tecnología más adecuada.\n\n*2. EFICIENCIA TECNOLÓGICA Y PATRIMONIO EXISTENTE*\n\nPower Security propone utilizar exactamente el mismo modelo de cámara para el perímetro y las calles internas, pese a tratarse de objetivos de seguridad diferentes.\n\nSi bien estos equipos poseen mayor resolución que las actuales cámaras de 2 MP, no se acredita mediante pruebas técnicas una mejora sustancial en la capacidad de detección perimetral.\n\nTampoco se especifica claramente el destino del equipamiento que eventualmente será reemplazado, su estado operativo, vida útil remanente, valor residual ni posibilidades de recupero económico. Recordemos que estos bienes forman parte de nuestro patrimonio.\n\n*Una actualización tecnológica no equivale necesariamente a una mejora de seguridad. Y una mayor capacidad de vigilancia interna puede implicar una mayor afectación de la privacidad sin aportar un beneficio preventivo proporcional.*\n\n*3. ASPECTO ECONÓMICO Y PRIORIDADES*\n\nSegún el informe económico de la Administración, entre enero y noviembre de 2026 se destinaron aproximadamente:\n\n• $390 millones a servicios, mantenimiento e inversiones vinculados a seguridad, equivalentes a casi el 70% de los egresos informados.\n• $127 millones en la instalación del nuevo cerco eléctrico, barreras y obras complementarias, incluidos en el importe anterior.\n\nA ello se sumarían los nuevos proyectos de videovigilancia, cuyos presupuestos con IVA ascienden aproximadamente a:\n\n• Power Security: USD 107.644.\n• SELEM (renovación): USD 46.827.\n• SELEM (ampliación): USD 27.588.\n\nExiste una diferencia superior a USD 60.000 entre las propuestas de renovación, aunque sus alcances técnicos difieren.\n\nLos precios minoristas de referencia del modelo de cámara propuesto por Power Security rondan los USD 250 por unidad. La falta de discriminación de los costos unitarios dificulta evaluar la razonabilidad económica de la inversión.\n\nAsimismo, SELEM contempla un mantenimiento opcional de USD 400 mensuales, equivalente a USD 24.000 en cinco años, sin considerar un eventual IVA.\n\nPor otra parte, el propio Informe Anual de Gestión identifica las deficiencias de la infraestructura eléctrica como la principal problemática del barrio, reconociendo riesgos concretos y obras pendientes.\n\nConsidero conveniente establecer un orden de prioridades basado en los riesgos reales, evaluando los resultados de las inversiones ya realizadas antes de comprometer nuevos recursos.\n\n*4. IMPACTO ECONÓMICO SOBRE NUESTRAS EXPENSAS*\n\nEn un escenario inicial que incluía todos los rubros —videovigilancia integral de Power Security, riego, mobiliario, iluminación, cancha de fútbol y reductores—, la inversión extraordinaria podría alcanzar aproximadamente $281 millones, es decir, alrededor de $1.500.000 por lote en promedio, más el alquiler mensual de radares si se contratara.\n\nA modo ilustrativo, tomando 187 lotes, un dólar de $1.640, una expensa base de $250.000 y una distribución hipotética en seis meses, las expensas podrían acercarse a $508.000 mensuales si se agregara el alquiler de Doppler con IVA como supuesto.\n\nEl simulador independiente que comparto excluye las propuestas de cámaras internas y los alquileres de radares. Incluyendo todas las obras restantes y CCTV perimetral y de pórtico, la inversión estimada alcanza $215,9 millones y la expensa promedio sería de aproximadamente $442.400 mensuales durante seis meses bajo los mismos supuestos.\n\nEstas cifras son orientativas, no constituyen una liquidación oficial ni una modalidad de financiación ofrecida por las empresas. Pueden variar según la superficie y coeficiente de participación de cada propiedad, el dólar, los intereses y los gastos adicionales.\n\nConsidero prudente evaluar la capacidad económica de los propietarios, establecer prioridades y planificar las inversiones de manera progresiva.\n\n*5. CÁMARAS INTERNAS Y PRIVACIDAD*\n\nConsidero que la instalación generalizada de cámaras en las calles internas merece una evaluación particular.\n\n¿Qué incidencia delictiva interna tenemos? ¿Qué nivel de riesgo justifica esta inversión y vigilancia?\n\nHasta donde tengo conocimiento, no presentamos una problemática delictiva interna significativa.\n\nEstos equipos permitirían registrar sistemáticamente nuestros movimientos, horarios, visitas y rutinas familiares. Incluso los modelos propuestos por Power Security poseen micrófono incorporado, mientras que SELEM propone equipos con seguimiento automático de personas y vehículos.\n\nNuestro propio Reglamento Interno, en su artículo 3, inciso e), reconoce expresamente el respeto a la privacidad y el derecho a la intimidad.\n\nSin embargo, dicho reglamento no contempla un protocolo específico que regule la captación de imágenes y audio, el acceso a las grabaciones, su almacenamiento y utilización.\n\nComo antecedente, resulta conveniente analizar los hechos delictivos ocurridos en barrios privados de mayor envergadura, como Palmares y otros complejos residenciales, sin presumir una relación causal con sus sistemas de vigilancia.\n\nLa concentración de información sobre los movimientos, horarios y rutinas de los residentes también puede constituir una vulnerabilidad si dicha información no se encuentra debidamente protegida.\n\n¿Quién administrará esa información? ¿Con qué finalidad? ¿Cómo se garantizará que no sea utilizada indebidamente? ¿Será utilizada exclusivamente para prevenir delitos o también para controlar y sancionar conductas cotidianas de los vecinos?\n\n*Elegimos vivir en un barrio privado para disfrutar de seguridad, tranquilidad y privacidad.*\n\n*6. CONTROL DE VELOCIDAD VEHICULAR*\n\nComparto plenamente la necesidad de proteger a nuestros niños, peatones y ciclistas. Sin embargo, considero conveniente diferenciar la prevención vial de la sanción económica.\n\nLos proyectos de radares representan contratos de alquiler, no compras de equipos. Podrían alcanzar entre $26 y $35 millones en dos años, sin considerar actualizaciones contractuales, variaciones del dólar ni gastos adicionales. El tratamiento del IVA de Doppler requiere confirmación.\n\nNo se acompaña un estudio de siniestralidad, circulación vehicular, excesos de velocidad ni identificación objetiva de sectores críticos. Tampoco se acreditan los requisitos metrológicos necesarios para respaldar eventuales sanciones.\n\nSugiero priorizar medidas preventivas, como señalización, concientización y reductores físicos técnicamente adecuados, evaluando posteriormente sus resultados. Si persiste una problemática que justifique otras medidas, podría evaluarse tecnología complementaria.\n\n*El objetivo debe ser evitar accidentes, no acumular infracciones.*\n\n*7. SUGERENCIAS*\n\n• Realizar un estudio integral de seguridad independiente de las empresas proveedoras.\n• Auditar la infraestructura tecnológica y el cumplimiento de las obligaciones del servicio de vigilancia, establecidas en el artículo 6 de nuestro Reglamento Interno.\n• Evaluar tecnologías alternativas, como cámaras térmicas, sensores inteligentes y sistemas de detección perimetral, según los riesgos identificados.\n• Optimizar los controles de ingreso y egreso.\n• Solicitar presupuestos desagregados y técnicamente comparables.\n• Aprovechar el equipamiento existente y realizar mejoras selectivas, progresivas y proporcionales al riesgo.\n• Priorizar la resolución de las deficiencias eléctricas y demás riesgos identificados.\n• Elaborar una planificación económica y financiera que contemple el impacto acumulado de todos los proyectos sobre nuestras expensas.\n• Priorizar la prevención vial mediante medidas adecuadas a las características de nuestras calles.\n• Garantizar el respeto a la privacidad de todos los residentes.\n\n*REFLEXIÓN FINAL*\n\nMás cámaras no necesariamente significan más seguridad.\n\nValoro y reconozco las mejoras realizadas durante este año por la Administración y el Consejo de Vecinos. Precisamente por ello, considero importante evaluar sus resultados y optimizar los recursos que todos aportamos.\n\nToda inversión en seguridad debería sustentarse en criterios de necesidad, eficacia, eficiencia y proporcionalidad.\n\nNo necesariamente debemos elegir entre dos propuestas comerciales sin determinar previamente si alguna de ellas responde a nuestras necesidades reales.\n\nPor ello, sugiero postergar la aprobación de los proyectos de videovigilancia y de alquiler de radares hasta contar con una evaluación técnica independiente que nos permita tomar una decisión objetiva, responsable y económicamente razonable.\n\nRespecto de las demás obras, considero conveniente establecer un orden de prioridades y un cronograma de ejecución que permita mejorar nuestro barrio sin generar una carga económica excesiva para las familias.\n\nSugiero también que estas observaciones sean consideradas durante la asamblea y, de ser posible, incorporadas al acta correspondiente.\n\nAgradezco a todos el tiempo dedicado a leer estas consideraciones y espero que mi aporte resulte de utilidad. Entiendo que podemos tener diferentes opiniones, pero seguramente compartimos el mismo objetivo: construir un barrio cada día más seguro, tranquilo y agradable para nuestras familias.\n\nUn cordial saludo para todos.\n\n*Sebastián González.*\nPropietario E1.\nLic. en Criminalística y en Seguridad.";
+
+const groups=[
+{id:"cctv",title:"Videovigilancia (compra directa)",options:[
+["none","No incluir",0,"ars"],["perimeter","Power Security · solo perímetro",65104.05,"usd"],["gate","Power Security · solo pórtico",2904,"usd"],["perimeterGate","Power Security · perímetro y pórtico",68008.05,"usd"]]},
+{id:"water",title:"Riego y jardín",options:[["none","No incluir",0,"ars"],["vendrell","Vendrell · riego y jardín",23232000,"ars"],["vendrellWater","Vendrell · solo riego",15064500,"ars"],["rios","De los Ríos · riego",16820460,"ars"]]},
+{id:"field",title:"Cancha de fútbol",options:[["none","No incluir",0,"ars"],["complete","Césped Sintéticos Cuyo · cancha completa",46972200,"ars"],["gon","Gon Grass · materiales parciales",10344.71*1.21,"usd"]]},
+];
+const extras=[["carousel","Calesita",1086931.81],["furniture","Mobiliario de plaza",3643310],["lights","Iluminación de plaza y cancha",22836110.22],["bump1","Reductor · ingreso",2778600],["bump2","Reductor · boulevard",1768200],["bump3","Reductor · otras manzanas",2020800]];
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const positive=(id,fallback,min)=>{const v=Number($(id).value);return $(id).value!==""&&Number.isFinite(v)&&v>=min?v:fallback};
+function calculate(s){
+ let investment=0, rec=0; const selected=[], notes=[];
+ for(const g of groups){
+  const o=g.options.find(a=>a[0]===s[g.id])||g.options[0];
+  const cost=o[2]*(o[3]==="usd"?s.exchange:1);
+  if(g.rec)rec+=cost;else investment+=cost;
+  if(cost)selected.push({name:o[1],cost,rec:!!g.rec});
+ }
+ for(const [id,name,cost] of extras)if(s[id]){investment+=cost;selected.push({name,cost,rec:false})}
+ if(s.field==="gon")notes.push("Gon Grass excluye instalación, flete y otros materiales: no es una cancha completa.");
+ if(s.water==="rios")notes.push("La alternativa De los Ríos contempla riego, no el jardín llave en mano.");
+ if(s.carousel)notes.push("La cotización de la calesita no contempla la instalación.");
+ if(["perimeterGate","perimeter","gate"].includes(s.cctv))notes.push("Power Security: no se incluyen las obras civiles adicionales.");
+ const perLot=investment/s.lots, extra=perLot/s.months, recurring=rec/s.lots;
+ return {investment,rec,perLot,extra,recurring,monthly:s.base+extra+recurring,after:s.base+recurring,selected,notes};
+}
+function readState(){
+ const state={base:positive("base",250000,0),months:Number($("months").value),exchange:positive("exchange",1640,1),lots:Math.max(1,Math.floor(positive("lots",187,1)))};
+ for(const g of groups)state[g.id]=$(g.id).value;
+ for(const [id] of extras)state[id]=$(id).checked;
+ return state;
+}
+function render(){
+ const s=readState(), r=calculate(s);
+ for(const g of groups){
+  const o=g.options.find(a=>a[0]===s[g.id])||g.options[0];
+  $(g.id+"Price").textContent=o[2]?money(o[2]*(o[3]==="usd"?s.exchange:1))+(g.rec?" / mes":""):"$0";
+ }
+ for(const [id,value] of Object.entries({monthly:r.monthly,mobileMonthly:r.monthly,baseOut:s.base,extraOut:r.extra,totalOut:r.investment,lotOut:r.perLot,afterOut:r.after}))$(id).textContent=money(value);
+ $("increase").textContent=r.extra+r.recurring===0?"Sin aumento":"+"+money(r.extra+r.recurring)+" / mes"+(s.base>0?" · "+((r.extra+r.recurring)/s.base*100).toLocaleString("es-AR",{maximumFractionDigits:1})+"%":"");
+ const denom=r.monthly||1;
+ $("barBase").style.width=s.base/denom*100+"%";$("barWorks").style.width=r.extra/denom*100+"%";
+ $("warnings").replaceChildren(...r.notes.map(n=>{const d=document.createElement("div");d.className="notice";d.textContent=n;return d}));
+ $("selectedList").replaceChildren(...(r.selected.length?r.selected.map(x=>x.name+": "+money(x.cost)+(x.rec?" / mes":"")):["Ninguno"]).map(n=>{const li=document.createElement("li");li.textContent=n;return li}));
+ $("copyStatus").textContent="";
+}
+function init(){
+ const toggle=$("suggestionsToggle"), content=$("suggestionsContent");
+ const setOpen=open=>{content.hidden=!open;toggle.setAttribute("aria-expanded",String(open));};
+ toggle.addEventListener("click",()=>setOpen(content.hidden));
+ $("closeMessage").addEventListener("click",()=>{setOpen(false);toggle.focus();toggle.scrollIntoView({block:"nearest"});});
+ for(const part of comunicado.split(/\n\s*\n/)){
+   const isHeading=/^\*([0-9]+\. |DEBEMOS |REFLEXIÓN FINAL)/.test(part);
+   const el=document.createElement(isHeading?"h3":"p");
+   if(!isHeading&&part.startsWith("*")&&part.endsWith("*")){const strong=document.createElement("strong");strong.textContent=part.replace(/^\*|\*$/g,"");el.append(strong)}
+   else el.textContent=part.replace(/\*/g,"");
+   $("suggestionsBody").append(el);
+ }
+ $("downloadMessage").addEventListener("click",()=>{
+   const url=URL.createObjectURL(new Blob([comunicado+"\n"],{type:"text/plain;charset=utf-8"}));
+   const a=document.createElement("a");a.href=url;a.download="Sugerencias_presupuesto_seguridad_Portillo_de_Terrada.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ });
+ $("copyMessage").addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(comunicado);$("messageStatus").textContent="Comunicado copiado."}
+   catch{const ta=document.createElement("textarea");ta.value=comunicado;ta.style.position="fixed";ta.style.left="-9999px";document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();if(ok)$("messageStatus").textContent="Comunicado copiado.";else window.prompt("Copiá el comunicado:",comunicado)}
+ });
+
+ for(const g of groups){
+  const row=document.createElement("div");row.className="project";
+  const head=document.createElement("div");head.className="project-head";
+  const label=document.createElement("label");label.htmlFor=g.id;label.textContent=g.title;
+  const p=document.createElement("span");p.className="project-price";p.id=g.id+"Price";
+  head.append(label,p);
+  const sel=document.createElement("select");sel.id=g.id;
+  for(const o of g.options){const opt=document.createElement("option");opt.value=o[0];opt.textContent=o[1];sel.append(opt)}
+  row.append(head,sel);$("projects").append(row);
+ }
+ for(const [id,name,cost] of extras){
+  const label=document.createElement("label");label.className="check";const c=document.createElement("input");c.type="checkbox";c.id=id;
+  const n=document.createElement("span");n.textContent=name;const p=document.createElement("span");p.className="cost";p.textContent=money(cost);
+  label.append(c,n,p);$("extras").append(label);
+ }
+ document.querySelectorAll("input,select").forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render)});
+ $("reset").addEventListener("click",()=>{for(const g of groups)$(g.id).value="none";for(const [id] of extras)$(id).checked=false;render()});
+ $("full").addEventListener("click",()=>{Object.entries({cctv:"perimeterGate",water:"vendrell",field:"complete"}).forEach(([id,v])=>$(id).value=v);for(const [id] of extras)$(id).checked=true;render()});
+ $("copy").addEventListener("click",async()=>{
+  const s=readState(),r=calculate(s);
+  const msg=["SIMULACIÓN DE EXPENSAS · PORTILLO DE TERRADA","Proyectos: "+(r.selected.length?r.selected.map(x=>x.name).join("; "):"Ninguno"),"Inversión total: "+money(r.investment),"Promedio por lote: "+money(r.perLot),"Expensa actual: "+money(s.base),"Plazo simulado: "+s.months+" meses","Adicional mensual: "+money(r.extra+r.recurring),"Nueva expensa estimada: "+money(r.monthly),"Supuestos: "+s.lots+" lotes, dólar "+money(s.exchange)+". Cálculo orientativo sin intereses; no incluye CCTV interno ni fotomultas en alquiler, ni otros gastos omitidos."].join("\n");
+  try{await navigator.clipboard.writeText(msg);$("copyStatus").textContent="Resumen copiado."}
+  catch{const ta=document.createElement("textarea");ta.value=msg;ta.style.position="fixed";ta.style.left="-9999px";document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();if(ok)$("copyStatus").textContent="Resumen copiado.";else window.prompt("Copiá el resumen:",msg)}
+ });
+ render();
+}
+if(typeof document!=="undefined")init();
+</script>
+</body>
+</html>
